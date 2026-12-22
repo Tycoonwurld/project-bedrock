@@ -1,5 +1,5 @@
 provider "aws" {
-  region  = var.aws_region
+  region = var.aws_region
 
   dynamic "endpoints" {
     for_each = var.use_emulator ? [1] : []

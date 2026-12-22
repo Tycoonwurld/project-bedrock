@@ -155,7 +155,6 @@ kubectl delete -f k8s/ingress.yaml
 ```powershell
 helm uninstall kps -n monitoring
 helm uninstall onlineboutique -n online-boutique
-helm uninstall online-boutique -n online-boutique
 helm uninstall aws-load-balancer-controller -n kube-system
 ```
 
@@ -165,4 +164,6 @@ helm uninstall aws-load-balancer-controller -n kube-system
 terraform -chdir=terraform destroy
 ```
 
-4. After grading, delete the `bedrock-dev-view` access key if Terraform did not remove it. Do not empty or delete the Terraform state bucket.
+4. After grading, delete the `bedrock-dev-view` access key if Terraform did not remove it. Then empty and delete the Terraform state bucket.
+
+**Cost reminder:** EKS, the NAT gateway, the ALB and ElastiCache incur costs while running. Keep the stack running throughout the grading window.

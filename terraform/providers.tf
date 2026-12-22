@@ -1,0 +1,28 @@
+provider "aws" {
+  region  = var.aws_region
+  profile = "terraform-deployer"
+
+  dynamic "endpoints" {
+    for_each = var.use_emulator ? [1] : []
+
+    content {
+      ec2            = "https://127.0.0.1:9297"
+      eks            = "https://127.0.0.1:9297"
+      ecr            = "https://127.0.0.1:9297"
+      elasticache    = "https://127.0.0.1:9297"
+      iam            = "https://127.0.0.1:9297"
+      secretsmanager = "https://127.0.0.1:9297"
+      s3             = "https://127.0.0.1:9297"
+    }
+  }
+
+  custom_ca_bundle        = var.use_emulator ? pathexpand("~/.aws/emulator/9297/ca.pem") : null
+  skip_metadata_api_check = var.use_emulator
+  skip_region_validation  = var.use_emulator
+
+  default_tags {
+    tags = {
+      Project = "barakat-2026-capstone"
+    }
+  }
+}

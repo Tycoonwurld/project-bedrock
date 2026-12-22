@@ -1,0 +1,31 @@
+/reference/
+/**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/emulator_override.tf
+**/emulator.override.tf
+*.tfplan
+.env
+.env.*
+*.pem
+*.key
+# Terraform variable files and local logs
+*.tfvars
+*.tfvars.json
+*.log
+crash.log
+crash.*.log
+
+# Local AWS credentials
+.aws/
+
+# Local deployment archives and temporary AWS files
+terraform/*.tar
+terraform/*.gz
+terraform/*lock*.json
+terraform/*policy*.json
+terraform/*trust*.json
+terraform/s3-encryption.json
+terraform/state-before-recovery.json
+terraform/upload_ecr.py
+terraform/emulator_override.tf.disabled

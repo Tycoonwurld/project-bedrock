@@ -1,6 +1,5 @@
 provider "aws" {
   region  = var.aws_region
-  profile = "terraform-deployer"
 
   dynamic "endpoints" {
     for_each = var.use_emulator ? [1] : []

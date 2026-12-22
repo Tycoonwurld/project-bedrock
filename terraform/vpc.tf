@@ -1,3 +1,4 @@
+
 resource "aws_vpc" "bedrock" {
   cidr_block           = "10.0.0.0/16"
   enable_dns_support   = true
@@ -25,8 +26,9 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name                     = "project-bedrock-public-${count.index + 1}"
-    "kubernetes.io/role/elb" = "1"
+    Name                                            = "project-bedrock-public-${count.index + 1}"
+    "kubernetes.io/role/elb"                        = "1"
+    "kubernetes.io/cluster/project-bedrock-cluster" = "shared"
   }
 }
 
@@ -38,8 +40,9 @@ resource "aws_subnet" "private" {
   availability_zone = ["us-east-1a", "us-east-1b"][count.index]
 
   tags = {
-    Name                              = "project-bedrock-private-${count.index + 1}"
-    "kubernetes.io/role/internal-elb" = "1"
+    Name                                            = "project-bedrock-private-${count.index + 1}"
+    "kubernetes.io/role/internal-elb"               = "1"
+    "kubernetes.io/cluster/project-bedrock-cluster" = "shared"
   }
 }
 

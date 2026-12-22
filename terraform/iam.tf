@@ -76,6 +76,8 @@ resource "aws_iam_role" "github_actions" {
         }
         StringLike = {
           "token.actions.githubusercontent.com:sub" = [
+            "repo:Tycoonwurld@281976098/project-bedrock@1504569783:ref:refs/heads/main",
+            "repo:Tycoonwurld@281976098/project-bedrock@1504569783:pull_request",
             "repo:tycoonwurld/project-bedrock:ref:refs/heads/main",
             "repo:tycoonwurld/project-bedrock:pull_request"
           ]

@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::bedrock-tfstate-altsoebar0260239",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "project-bedrock/*"
+          ]
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::bedrock-tfstate-altsoebar0260239/project-bedrock/terraform.tfstate",
+        "arn:aws:s3:::bedrock-tfstate-altsoebar0260239/project-bedrock/terraform.tfstate.tflock"
+      ]
+    }
+  ]
+}

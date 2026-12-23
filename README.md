@@ -120,15 +120,14 @@ Access the Online Boutique using the external address provided by the ALB ingres
 
 ## Pipeline
 
-GitHub Actions automates Terraform checks through the workflow in `.github/workflows/terraform.yml`.
+GitHub Actions automates infrastructure provisioning and application deployment.
 
-The pipeline:
-1. Checks out the GitHub repository.
-2. Configures AWS credentials using GitHub OIDC.
-3. Initializes Terraform.
-4. Checks Terraform formatting.
-5. Validates the Terraform configuration.
-6. Runs a Terraform plan.
+Two workflows are configured:
+
+1. `.github/workflows/terraform.yml` — handles Terraform formatting, validation, planning and infrastructure deployment.
+2. `.github/workflows/deploy.yml` — deploys Online Boutique to Amazon EKS using Helm and applies the ALB ingress configuration.
+
+Both workflows use GitHub Actions OpenID Connect (OIDC) authentication to access AWS without storing long-lived AWS credentials in the repository.
 
 The GitHub Actions IAM role is:
 
@@ -142,28 +141,34 @@ The trust policy restricts access to the Project Bedrock GitHub repository.
 
 **Important:** Only perform the full teardown after the assessment grading has been published and the grading window has ended.
 
-Follow this exact order:
+Follow this order:
 
-1. Delete the ingress and wait until the ALB and its security groups have disappeared from the EC2 console.
+1. Delete the ingress and wait until the ALB and its associated resources have disappeared.
 
 ```powershell
 kubectl delete -f k8s/ingress.yaml
 ```
 
-2. Uninstall the Helm releases:
+2. Uninstall the Online Boutique application:
+
+```powershell
+helm uninstall project-bedrock -n default
+```
+
+3. Uninstall the monitoring release:
 
 ```powershell
 helm uninstall kps -n monitoring
-helm uninstall onlineboutique -n online-boutique
-helm uninstall aws-load-balancer-controller -n kube-system
 ```
 
-3. Destroy the Terraform infrastructure:
+4. Uninstall the AWS Load Balancer Controller using its actual Helm release name and namespace.
+
+5. Destroy the Terraform infrastructure:
 
 ```powershell
 terraform -chdir=terraform destroy
 ```
 
-4. After grading, delete the `bedrock-dev-view` access key if Terraform did not remove it. Then empty and delete the Terraform state bucket.
+6. After grading, deactivate and delete the `bedrock-dev-view` access key. Empty and delete the Terraform state bucket only when it is no longer needed.
 
-**Cost reminder:** EKS, the NAT gateway, the ALB and ElastiCache incur costs while running. Keep the stack running throughout the grading window.
+**Cost reminder:** EKS, the NAT gateway, the ALB and ElastiCache incur costs while running. Keep the stack running throughout the grading window.s

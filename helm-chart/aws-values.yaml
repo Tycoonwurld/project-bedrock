@@ -1,6 +1,6 @@
-images:
+﻿images:
   repository: 976134557378.dkr.ecr.us-east-1.amazonaws.com/project-bedrock
-  tag: latest
+  tag: e251ff42fc27fe5f432f74c81bd7d38bb40746cb
 
 frontend:
   externalService: false
@@ -11,3 +11,4 @@ cartDatabase:
   connectionString: bedrock-cart-redis.oytppo.0001.use1.cache.amazonaws.com:6379
   inClusterRedis:
     create: false
+

@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::976134557378:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": [
+            "repo:Tycoonwurld@281976098/project-bedrock@1504569783:ref:refs/heads/main",
+            "repo:Tycoonwurld@281976098/project-bedrock@1504569783:pull_request"
+          ]
+        }
+      }
+    }
+  ]
+}
